@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de Iván Roldán Heredia — ASIR, DAM, Redes, Desarrollo Python y Web">
+  <meta name="author" content="Iván Roldán Heredia">
+  <title>Iván Roldán Heredia — Portfolio</title>
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Inline favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+</head>
+<body>
+
+<!-- ─── Custom Cursor ──────────────────────────────────────────── -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ─── Navigation ────────────────────────────────────────────── -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">IRH</a>
+
+  <ul class="nav-links">
+    <li><a href="#about">Sobre mí</a></li>
+    <li><a href="#skills">Habilidades</a></li>
+    <li><a href="#experience">Experiencia</a></li>
+    <li><a href="#projects">Proyectos</a></li>
+    <li><a href="#education">Formación</a></li>
+    <li><a href="#certifications">Certificaciones</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+
+  <a href="mailto:ivanrld.02@gmail.com" class="nav-cta">Contactar</a>
+
+  <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile overlay -->
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<div class="mobile-menu" id="mobile-menu">
+  <ul>
+    <li><a href="#about"      class="mobile-link">Sobre mí</a></li>
+    <li><a href="#skills"     class="mobile-link">Habilidades</a></li>
+    <li><a href="#experience" class="mobile-link">Experiencia</a></li>
+    <li><a href="#projects"   class="mobile-link">Proyectos</a></li>
+    <li><a href="#education"       class="mobile-link">Formación</a></li>
+    <li><a href="#certifications"  class="mobile-link">Certificaciones</a></li>
+    <li><a href="#contact"         class="mobile-link">Contacto</a></li>
+  </ul>
+  <a href="mailto:ivanrld.02@gmail.com" class="mobile-cta">ivanrld.02@gmail.com</a>
+</div>
+
+<!-- ─── HERO ──────────────────────────────────────────────────── -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+
+  <!-- Atmospheric glows -->
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-glow-3"></div>
+
+  <!-- Decorative grid lines -->
+  <div class="hero-grid"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="hero-tag-dot"></span>
+      Disponible para trabajar
+    </div>
+
+    <h1 class="hero-name">
+      <span class="hero-name-first">Iván</span>
+      <em class="hero-name-last">Roldán</em>
+      <span class="hero-name-surname">Heredia</span>
+    </h1>
+
+    <p class="hero-title">ASIR · DAM · Redes · Desarrollo</p>
+
+    <p class="hero-subtitle">
+      <span id="hero-typed"></span><span class="typed-cursor">|</span>
+    </p>
+
+    <div class="hero-actions">
+      <a href="#projects"   class="btn-primary">
+        <span>Ver Proyectos</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <a href="#contact" class="btn-outline">Hablar Conmigo</a>
+    </div>
+
+    <div class="hero-socials">
+      <a href="https://github.com/iivanrld" target="_blank" rel="noopener" class="hero-social-link" title="GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/iivan-rld/" target="_blank" rel="noopener" class="hero-social-link" title="LinkedIn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </a>
+      <a href="mailto:ivanrld.02@gmail.com" class="hero-social-link" title="Email">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─────────────────────────────────────────────────── -->
+<section id="about">
+  <div class="about-grid container">
+
+    <!-- Left: photo -->
+    <div class="about-image-wrap reveal">
+      <div class="about-image-frame">
+        <img
+          src="{{ url_for('static', filename='assets/Foto_ivan.png') }}"
+          alt="Iván Roldán Heredia"
+          class="about-img"
+          onerror="this.style.display='none'; document.getElementById('about-placeholder').style.display='flex';"
+        >
+        <div id="about-placeholder" class="about-img-placeholder" style="display:none;">
+          <span>IRH</span>
+        </div>
+        <div class="about-badge">
+          <span class="about-badge-num">2+</span>
+          <span class="about-badge-text">años de<br>experiencia</span>
+        </div>
+      </div>
+
+      <!-- Floating chip -->
+      <div class="about-chip">
+        <span class="chip-dot"></span>
+        Disponible inmediatamente
+      </div>
+    </div>
+
+    <!-- Right: text -->
+    <div class="about-text">
+      <div class="section-header reveal">
+        <span class="section-label">01 — Sobre mí</span>
+        <h2 class="section-title">Sistemas, <em>Redes</em><br>y Código</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <p class="reveal">Estudiante de <strong>Administración de Sistemas Informáticos en Red (ASIR)</strong> con Grado Superior en Desarrollo de Aplicaciones Multiplataforma (DAM) finalizado. Combino el mundo del desarrollo con el de la administración de redes y sistemas empresariales.</p>
+
+      <p class="reveal">Con experiencia real en agencia web y entorno industrial, aporto responsabilidad, puntualidad y rápida adaptación. Cuento con carnet de conducir, vehículo propio e incorporación inmediata.</p>
+
+      <div class="about-highlights reveal">
+        <div class="highlight-item">
+          <span class="highlight-num">2</span>
+          <span class="highlight-label">Grados<br>Superiores</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-num">3+</span>
+          <span class="highlight-label">Proyectos<br>GitHub</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-num">B1</span>
+          <span class="highlight-label">Nivel<br>Inglés</span>
+        </div>
+      </div>
+
+      <div class="about-info reveal">
+        <div class="about-info-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Fuenlabrada, Madrid
+        </div>
+        <div class="about-info-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Tardes · Fines de semana · Festivos
+        </div>
+        <div class="about-info-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Carnet de conducir · Coche propio
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SKILLS ────────────────────────────────────────────────── -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">02 — Habilidades</span>
+      <h2 class="section-title">Stack <em>Técnico</em></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon">💻</div>
+          <h3 class="skill-cat-title">Lenguajes &amp; Desarrollo</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">HTML5</span>
+          <span class="skill-tag">CSS3</span>
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon">🌐</div>
+          <h3 class="skill-cat-title">Redes &amp; Protocolos</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Cisco IOS</span>
+          <span class="skill-tag">OSPF Multi-área</span>
+          <span class="skill-tag">RIPv1/v2</span>
+          <span class="skill-tag">NAT/PAT</span>
+          <span class="skill-tag">VLANs</span>
+          <span class="skill-tag">Packet Tracer</span>
+          <span class="skill-tag">TCP/IP</span>
+          <span class="skill-tag">DNS · DHCP</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon">🖥️</div>
+          <h3 class="skill-cat-title">Sistemas &amp; Administración</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Windows Server</span>
+          <span class="skill-tag">Active Directory</span>
+          <span class="skill-tag">Linux</span>
+          <span class="skill-tag">GPOs</span>
+          <span class="skill-tag">NTFS</span>
+          <span class="skill-tag">Directivas de Grupo</span>
+          <span class="skill-tag">Auditoría</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon">🛠️</div>
+          <h3 class="skill-cat-title">Herramientas &amp; Entornos</h3>
+        </div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git · GitHub</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Supabase</span>
+          <span class="skill-tag">Framer</span>
+          <span class="skill-tag">WordPress</span>
+          <span class="skill-tag">VS Code</span>
+          <span class="skill-tag">SEO On-page</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── EXPERIENCE ────────────────────────────────────────────── -->
+<section id="experience">
+  <div class="experience-wrapper container">
+    <div class="section-header reveal">
+      <span class="section-label">03 — Experiencia</span>
+      <h2 class="section-title">Trayectoria <em>Profesional</em></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-card">
+          <div class="timeline-card-header">
+            <div>
+              <span class="timeline-date">Abril 2025 — Junio 2025</span>
+              <h3 class="timeline-role">Desarrollador Multiplataforma en Prácticas</h3>
+              <p class="timeline-company">
+                <a href="https://nxerio.com" target="_blank" rel="noopener">Nxerio</a>
+                — Agencia de Diseño y Desarrollo Web · Madrid
+              </p>
+            </div>
+            <div class="timeline-badge">FCT</div>
+          </div>
+          <ul class="timeline-bullets">
+            <li>Diseño y desarrollo de páginas web a medida con <strong>Framer</strong> y <strong>WordPress</strong> para clientes reales</li>
+            <li>Maquetación responsiva y optimización de rendimiento web</li>
+            <li>Implementación de mejoras SEO on-page y soporte técnico en producción</li>
+            <li>Trabajo en equipo en entorno profesional con plazos reales de entrega</li>
+          </ul>
+          <div class="timeline-tags">
+            <span>Framer</span><span>WordPress</span><span>HTML/CSS</span><span>SEO</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-card">
+          <div class="timeline-card-header">
+            <div>
+              <span class="timeline-date">Enero 2023 — Julio 2025</span>
+              <h3 class="timeline-role">Operario de Control de Calidad</h3>
+              <p class="timeline-company">Zermatt, S.A. Industrias Plásticas · Madrid</p>
+            </div>
+            <div class="timeline-badge industry">2.5 años</div>
+          </div>
+          <ul class="timeline-bullets">
+            <li>Supervisión y control de calidad en el proceso de impresión de productos plásticos</li>
+            <li>Detección y reporte de incidencias para garantizar los estándares de fabricación</li>
+            <li>Responsabilidad individual en la revisión de materiales durante el turno asignado</li>
+          </ul>
+          <div class="timeline-tags">
+            <span>Control de calidad</span><span>Trabajo en equipo</span><span>Responsabilidad</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROJECTS ──────────────────────────────────────────────── -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">04 — Proyectos</span>
+      <h2 class="section-title">Lo que <em>Construyo</em></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="projects-grid">
+
+      <a href="https://github.com/iivanrld/TripGenius" target="_blank" rel="noopener" class="project-card reveal">
+        <div class="project-number">01</div>
+        <div class="project-glow"></div>
+        <h3 class="project-title">TripGenius</h3>
+        <p class="project-desc">Aplicación de planificación de viajes impulsada por IA. Genera itinerarios personalizados basados en el destino, duración y preferencias del usuario.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Flask</span>
+          <span class="tech-tag">AI API</span>
+          <span class="tech-tag">HTML/CSS</span>
+          <span class="tech-tag">JS</span>
+        </div>
+        <div class="project-footer">
+          <div class="project-link">
+            <span>Ver en GitHub</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="project-lang">
+            <span class="lang-dot" style="background:#3572A5"></span> Python
+          </div>
+        </div>
+      </a>
+
+      <a href="https://github.com/iivanrld/Generador_de_codigos_QR" target="_blank" rel="noopener" class="project-card reveal">
+        <div class="project-number">02</div>
+        <div class="project-glow"></div>
+        <h3 class="project-title">Generador de QR</h3>
+        <p class="project-desc">Aplicación web con estética cyberpunk para generar códigos QR personalizados. Interfaz con animaciones y efectos neón, construida con Flask y Python.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Flask</span>
+          <span class="tech-tag">qrcode</span>
+          <span class="tech-tag">Jinja2</span>
+          <span class="tech-tag">CSS</span>
+        </div>
+        <div class="project-footer">
+          <div class="project-link">
+            <span>Ver en GitHub</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="project-lang">
+            <span class="lang-dot" style="background:#3572A5"></span> Python
+          </div>
+        </div>
+      </a>
+
+      <a href="https://github.com/iivanrld/Python-proyects" target="_blank" rel="noopener" class="project-card reveal">
+        <div class="project-number">03</div>
+        <div class="project-glow"></div>
+        <h3 class="project-title">Python Projects</h3>
+        <p class="project-desc">Colección de proyectos y scripts en Python. Incluye utilidades, automatizaciones y aplicaciones que demuestran versatilidad y dominio del lenguaje.</p>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">Scripts</span>
+          <span class="tech-tag">Automatización</span>
+          <span class="tech-tag">CLI</span>
+        </div>
+        <div class="project-footer">
+          <div class="project-link">
+            <span>Ver en GitHub</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+          </div>
+          <div class="project-lang">
+            <span class="lang-dot" style="background:#3572A5"></span> Python
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="projects-cta reveal">
+      <a href="https://github.com/iivanrld" target="_blank" rel="noopener" class="btn-outline">
+        Ver todos mis repositorios
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EDUCATION ─────────────────────────────────────────────── -->
+<section id="education">
+  <div class="education-wrapper container">
+    <div class="section-header reveal">
+      <span class="section-label">05 — Formación</span>
+      <h2 class="section-title">Educación <em>Académica</em></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="edu-grid">
+
+      <div class="edu-card reveal">
+        <div class="edu-icon">🖧</div>
+        <div class="edu-body">
+          <h3 class="edu-degree">Grado Superior — ASIR</h3>
+          <p class="edu-school">Administración de Sistemas Informáticos en Red</p>
+          <p class="edu-place">IES Melchor Gaspar de Jovellanos · Fuenlabrada, Madrid</p>
+          <p class="edu-period">Sep 2025 — Actualidad</p>
+        </div>
+        <span class="edu-status current">En curso</span>
+      </div>
+
+      <div class="edu-card reveal">
+        <div class="edu-icon">💾</div>
+        <div class="edu-body">
+          <h3 class="edu-degree">Grado Superior — DAM</h3>
+          <p class="edu-school">Desarrollo de Aplicaciones Multiplataforma</p>
+          <p class="edu-place">Campus FP Humanes · Humanes de Madrid</p>
+          <p class="edu-period">Sep 2023 — Jun 2025</p>
+        </div>
+        <span class="edu-status completed">Finalizado</span>
+      </div>
+
+      <div class="edu-card reveal">
+        <div class="edu-icon">📚</div>
+        <div class="edu-body">
+          <h3 class="edu-degree">Bachillerato</h3>
+          <p class="edu-school">Ciencias y Tecnología</p>
+          <p class="edu-place">IES Dolores Ibarruri · Fuenlabrada, Madrid</p>
+          <p class="edu-period">Sep 2021 — Jun 2023</p>
+        </div>
+        <span class="edu-status completed">Finalizado</span>
+      </div>
+
+      <div class="edu-card reveal lang-card">
+        <div class="edu-icon">🌍</div>
+        <div class="edu-body">
+          <h3 class="edu-degree">Inglés — Nivel B1</h3>
+          <p class="edu-school">Certificación oficial en curso</p>
+          <p class="edu-place">Escuela Oficial de Idiomas de Fuenlabrada</p>
+          <p class="edu-period">En preparación</p>
+        </div>
+        <span class="edu-status current">En curso</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CERTIFICATIONS ────────────────────────────────────────── -->
+<section id="certifications">
+  <div class="certs-wrapper container">
+    <div class="section-header reveal">
+      <span class="section-label">06 — Certificaciones</span>
+      <h2 class="section-title">Acreditaciones <em>&amp; Cursos</em></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="certs-grid">
+
+      <div class="cert-card reveal">
+        <!-- Decorative shimmer layer -->
+        <div class="cert-shimmer"></div>
+        <!-- Top stripe accent -->
+        <div class="cert-stripe"></div>
+
+        <div class="cert-inner">
+          <!-- Issuer badge -->
+          <div class="cert-issuer-row">
+            <div class="cert-issuer-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <span class="cert-issuer-name">Anthropic</span>
+            <span class="cert-date">Mayo 2026</span>
+          </div>
+
+          <!-- Certificate title -->
+          <h3 class="cert-title">Claude Code <em>in Action</em></h3>
+
+          <!-- Description -->
+          <p class="cert-desc">
+            Curso oficial de Anthropic que domina el uso de Claude Code para escribir, depurar y desplegar código con IA. Aprendizaje práctico en herramientas modernas de desarrollo asistido por inteligencia artificial.
+          </p>
+
+          <!-- Skills tags -->
+          <div class="cert-tags">
+            <span class="cert-tag">Claude Code</span>
+            <span class="cert-tag">IA Asistida</span>
+            <span class="cert-tag">Debugging</span>
+            <span class="cert-tag">Deploy</span>
+            <span class="cert-tag">LLM Tools</span>
+          </div>
+
+          <!-- Footer: verified link -->
+          <div class="cert-footer">
+            <div class="cert-verified">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <span>Certificado verificado</span>
+            </div>
+            <a href="https://verify.skilljar.com/c/ucqg924f78f4" target="_blank" rel="noopener" class="cert-verify-link">
+              Verificar credencial
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="7" y1="17" x2="17" y2="7"/>
+                <polyline points="7 7 17 7 17 17"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Decorative corner ornament -->
+        <div class="cert-ornament">✦</div>
+      </div>
+
+    </div>
+
+    <!-- Placeholder hint for future certs -->
+    <p class="certs-note reveal">
+      Sección en crecimiento — nuevas certificaciones se añadirán a medida que se obtengan.
+    </p>
+  </div>
+</section>
+
+<!-- ─── CONTACT ───────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="contact-wrapper container">
+    <div class="reveal">
+      <span class="section-label" style="display:block; margin-bottom:1rem;">07 — Contacto</span>
+
+      <h2 class="contact-title">
+        ¿Hablamos?<br>Estoy <em>disponible</em>
+      </h2>
+
+      <p class="contact-subtitle">
+        Busco trabajo a tiempo parcial con disponibilidad de tardes, fines de semana y festivos.<br>
+        Incorporación inmediata. Carnet de conducir y coche propio.
+      </p>
+
+      <div class="contact-links">
+        <a href="mailto:ivanrld.02@gmail.com" class="contact-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          ivanrld.02@gmail.com
+        </a>
+        <a href="tel:+34680174542" class="contact-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +34 680 17 45 42
+        </a>
+        <a href="https://www.linkedin.com/in/iivan-rld/" target="_blank" rel="noopener" class="contact-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/iivanrld" target="_blank" rel="noopener" class="contact-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub · iivanrld
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────────────── -->
+<footer>
+  <span class="footer-logo">IRH</span>
+  <span class="footer-text">© 2025 Iván Roldán Heredia · Madrid</span>
+  <div class="footer-links">
+    <a href="https://github.com/iivanrld" target="_blank" rel="noopener">GitHub</a>
+    <a href="mailto:ivanrld.02@gmail.com">Email</a>
+    <a href="#hero">↑ Volver arriba</a>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
